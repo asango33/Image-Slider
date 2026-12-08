@@ -1,0 +1,395 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #000;
+    color: #eee;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    width: 1140px;
+    max-width: 80%;
+    margin: auto;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+header a {
+    color: #eee;
+    padding: 5px 10px;
+    transition: 0.2s;
+}
+
+a.active,
+header a:hover {
+    background: #14ff72cb;
+    border-radius: 4px;
+}
+
+/* MAIN SLIDER */
+
+.slider {
+    height: 100vh;
+    min-height: 600px;
+    margin-top: -50px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.slider .list .item {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.slider .list .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* DARK OVERLAY FOR TEXT READABILITY */
+
+.slider .list .item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.55),
+        transparent 85%
+    );
+    pointer-events: none;
+}
+
+/* TEXT CONTENT */
+
+.slider .list .item .content {
+    position: absolute;
+    top: 20%;
+    width: 1140px;
+    max-width: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    color: #fff;
+    text-shadow: 0 5px 10px #0008;
+    z-index: 2;
+}
+
+.slider .list .item .content .title,
+.slider .list .item .content .type {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.15;
+    overflow-wrap: normal;
+    white-space: normal;
+}
+
+.slider .list .item .content .type {
+    color: #14ff72;
+}
+
+.slider .list .item .content .description {
+    max-width: 600px;
+    width: 100%;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+/* SEE MORE BUTTON */
+
+.slider .list .item .button {
+    display: flex;
+    margin-top: 20px;
+}
+
+.slider .list .item .button button {
+    width: 150px;
+    height: 40px;
+    border: none;
+    background-color: #eee;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+    letter-spacing: 2px;
+}
+
+.slider .list .item .button button:hover {
+    letter-spacing: 3px;
+    background: #14ff72;
+}
+
+/* THUMBNAILS */
+
+.thumbnail {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    width: max-content;
+    z-index: 100;
+    display: flex;
+    gap: 20px;
+}
+
+.thumbnail .item {
+    width: 150px;
+    height: 220px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.thumbnail .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* NEXT AND PREVIOUS BUTTONS */
+
+.nextPrevArrows {
+    position: absolute;
+    top: 80%;
+    right: 52%;
+    z-index: 100;
+    width: 300px;
+    max-width: 30%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.nextPrevArrows button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #14ff72cb;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.nextPrevArrows button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* FIRST IMAGE */
+
+.slider .list .item:nth-child(1) {
+    z-index: 1;
+}
+
+/* TEXT ANIMATION */
+
+.slider .list .item:nth-child(1) .content .title,
+.slider .list .item:nth-child(1) .content .type,
+.slider .list .item:nth-child(1) .content .description,
+.slider .list .item:nth-child(1) .content .button {
+    transform: translateY(50px);
+    filter: blur(20px);
+    opacity: 0;
+    animation: showContent 0.5s 1s linear 1 forwards;
+}
+
+@keyframes showContent {
+    to {
+        transform: translateY(0);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+.slider .list .item:nth-child(1) .content .title {
+    animation-delay: 0.4s !important;
+}
+
+.slider .list .item:nth-child(1) .content .type {
+    animation-delay: 0.6s !important;
+}
+
+.slider .list .item:nth-child(1) .content .description {
+    animation-delay: 0.8s !important;
+}
+
+.slider .list .item:nth-child(1) .content .button {
+    animation-delay: 1s !important;
+}
+
+/* NEXT IMAGE ANIMATION */
+
+.slider.next .list .item:nth-child(1) img {
+    width: 150px;
+    height: 220px;
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    border-radius: 30px;
+    animation: showImage 0.5s linear forwards;
+}
+
+@keyframes showImage {
+    to {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+}
+
+.slider.next .thumbnail .item:nth-last-child(1) {
+    overflow: hidden;
+    animation: showThumbnail 0.5s linear forwards;
+}
+
+@keyframes showThumbnail {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+}
+
+.slider.next .thumbnail {
+    animation: effectNext 0.5s linear forwards;
+}
+
+@keyframes effectNext {
+    from {
+        transform: translateX(150px);
+    }
+}
+
+/* PREVIOUS IMAGE ANIMATION */
+
+.slider.prev .list .item:nth-child(2) {
+    z-index: 2;
+}
+
+.slider.prev .list .item:nth-child(2) img {
+    animation: outFrame 0.5s linear forwards;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+@keyframes outFrame {
+    to {
+        width: 150px;
+        height: 220px;
+        bottom: 50px;
+        left: 50%;
+        border-radius: 20px;
+    }
+}
+
+.slider.prev .thumbnail .item:nth-child(1) {
+    overflow: hidden;
+    opacity: 0;
+    animation: showThumbnail 0.5s linear forwards;
+}
+
+/* DISABLE BUTTONS DURING ANIMATION */
+
+.slider.next .nextPrevArrows button,
+.slider.prev .nextPrevArrows button {
+    pointer-events: none;
+}
+
+/* OLD TEXT DISAPPEARS */
+
+.slider.prev .list .item:nth-child(2) .content .title,
+.slider.prev .list .item:nth-child(2) .content .type,
+.slider.prev .list .item:nth-child(2) .content .description,
+.slider.prev .list .item:nth-child(2) .content .button {
+    animation: contentOut 0.5s linear forwards !important;
+}
+
+@keyframes contentOut {
+    to {
+        transform: translateY(-150px);
+        filter: blur(20px);
+        opacity: 0;
+    }
+}
+
+/* TABLET AND PHONE SETTINGS */
+
+@media screen and (max-width: 678px) {
+
+    header {
+        max-width: 95%;
+    }
+
+    header a {
+        padding: 5px 6px;
+        font-size: 10px;
+    }
+
+    .slider {
+        min-height: 550px;
+    }
+
+    .slider .list .item .content {
+        max-width: 90%;
+        top: 18%;
+    }
+
+    .slider .list .item .content .title,
+    .slider .list .item .content .type {
+        font-size: clamp(32px, 9vw, 50px);
+    }
+
+    .slider .list .item .content .description {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .thumbnail .item {
+        width: 100px;
+        height: 150px;
+    }
+
+    .nextPrevArrows {
+        top: auto;
+        bottom: 225px;
+        right: 5%;
+        width: auto;
+        max-width: none;
+    }
+
+}
